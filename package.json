@@ -1,0 +1,72 @@
+{
+  "name": "vue-kora",
+  "version": "0.1.0",
+  "description": "A themeable, accessible Vue 3 component library built with TypeScript, Vite, and Storybook.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["vue", "vue3", "component-library", "design-system", "accessibility", "a11y", "typescript"],
+  "main": "./dist/vue-kora.cjs",
+  "module": "./dist/vue-kora.mjs",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/style.css",
+  "files": ["dist"],
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/vue-kora.mjs",
+      "require": "./dist/vue-kora.cjs"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -p tsconfig.build.json --noEmit && vite build",
+    "tokens:build": "tsx scripts/build-tokens.ts",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:visual": "npm run build-storybook && playwright test -c playwright.visual.config.ts",
+    "test:visual:update": "npm run build-storybook && playwright test -c playwright.visual.config.ts --update-snapshots",
+    "lint": "eslint .",
+    "typecheck": "vue-tsc -p tsconfig.build.json --noEmit",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.12.0",
+    "@playwright/test": "^1.48.0",
+    "@storybook/addon-a11y": "^8.3.0",
+    "@storybook/addon-essentials": "^8.3.0",
+    "@storybook/blocks": "^8.3.0",
+    "@storybook/vue3": "^8.3.0",
+    "@storybook/vue3-vite": "^8.3.0",
+    "@testing-library/vue": "^8.1.0",
+    "@types/node": "^22.7.0",
+    "@typescript-eslint/eslint-plugin": "^8.8.0",
+    "@typescript-eslint/parser": "^8.8.0",
+    "@vitejs/plugin-vue": "^5.1.4",
+    "typescript-eslint": "^8.8.0",
+    "vue-eslint-parser": "^9.4.3",
+    "@vitest/coverage-v8": "^2.1.2",
+    "@vue/test-utils": "^2.4.6",
+    "axe-core": "^4.10.0",
+    "eslint": "^9.12.0",
+    "eslint-plugin-vue": "^9.28.0",
+    "http-server": "^14.1.1",
+    "jsdom": "^25.0.1",
+    "prettier": "^3.3.3",
+    "storybook": "^8.3.0",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8",
+    "vite-plugin-dts": "^4.2.4",
+    "vitest": "^2.1.2",
+    "vue": "^3.5.11",
+    "vue-tsc": "^2.1.6"
+  }
+}
