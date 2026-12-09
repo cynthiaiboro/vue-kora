@@ -1,0 +1,25 @@
+/* Minimal reset scoped to vue-kora components — does not touch the host app's global styles. */
+.kora-reset,
+.kora-reset * {
+  box-sizing: border-box;
+}
+
+.kora-reset {
+  font-family: var(--kora-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.kora-reset button,
+.kora-reset input,
+.kora-reset select,
+.kora-reset textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.kora-reset ul,
+.kora-reset ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
