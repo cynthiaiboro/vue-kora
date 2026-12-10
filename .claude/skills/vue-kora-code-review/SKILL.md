@@ -70,6 +70,10 @@ These are easy to get wrong because they look like legitimate bugs in the compon
 
 If a change is visually observable (new variant, changed spacing, new component), confirm `<Name>.stories.ts` was added or updated to cover the new state. If an *existing* story's rendered output changed on purpose, say so explicitly in the review and remind the author to run `npm run test:visual:update` to refresh the Playwright baseline screenshots before merging — otherwise CI's visual regression job will fail on an intentional change.
 
+## 8. Static docs (docs/)
+
+A brand-new component needs a matching page at `docs/components/<name>.md` (screenshot, props/emits/slots tables, usage examples, accessibility notes) and a row in `docs/README.md`'s component table, not just a Storybook story — these are the static, no-server-required reference and are considered part of "done," not an optional extra. If a change alters a component's props, emits, slots, or keyboard behavior, check whether the corresponding doc page's tables and examples still match — a doc describing an old API is worse than no doc, since it actively misleads. If the change is visually significant, remind the author to run `npm run docs:screenshots` to refresh `docs/assets/<name>.png`.
+
 ## Output format
 
 Report findings grouped by the section numbers above (accessibility issues first), each with the file and line, what's wrong, and why it matters in this codebase specifically (not generic advice). If a section has nothing to flag, say so briefly rather than omitting it — that confirms it was actually checked.
