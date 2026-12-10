@@ -7,7 +7,7 @@ description: Review code changes in the vue-kora component library (Vue 3 + Type
 
 vue-kora exists to demonstrate accessible-by-default component design. A change that works visually but gets the ARIA semantics wrong undermines the entire point of the project — so this review treats accessibility as the primary defect class, not a nice-to-have checklist item. Everything else (folder convention, theming, exports, tests) is secondary but still worth catching before it lands.
 
-Read `CLAUDE.md` at the repo root first if you haven't already this session — it has the authoritative architecture notes (component folder shape, token system, composables, known test-environment quirks) this skill assumes you know.
+Read `CLAUDE.md` at the repo root first if you haven't already this session — it has the authoritative architecture notes (monorepo shape, component folder shape, token system, composables, known test-environment quirks) this skill assumes you know. This is an npm workspaces monorepo: the component library lives in `packages/vue-kora/`, and shared design tokens live in the private, unpublished `packages/shared/` — all paths below are relative to `packages/vue-kora/` unless stated otherwise.
 
 ## 1. Accessibility — check this first and most carefully
 
@@ -45,11 +45,11 @@ Flag it if:
 
 Scan every `<style>` block in a changed `.vue` file for literal colors (`#fff`, `rgb(...)`, named colors), literal spacing (`16px`, `1rem` outside of a few genuinely one-off cases), or literal shadows. These should almost always be `var(--kora-*)` references into the token system instead. A hardcoded value means the component won't respond to a theme override or a `data-theme` switch — defeating the one thing this library promises consumers.
 
-If a new value is needed that doesn't have a token yet, the right fix is usually adding it to `src/tokens/*.ts` and regenerating `src/styles/tokens.css` (`npm run tokens:build`), not inlining a one-off value in the component.
+If a new value is needed that doesn't have a token yet, the right fix is usually adding it to `packages/shared/src/*.ts` (not inside `packages/vue-kora` — tokens live in the shared, unpublished package) and regenerating `packages/vue-kora/src/styles/tokens.css` (`npm run tokens:build` from the repo root), not inlining a one-off value in the component.
 
 ## 4. Public exports
 
-Every new component (and every new named export of an existing component file, like a new compound-component piece) must be re-exported from `src/index.ts`. A component that works perfectly in Storybook but isn't exported is invisible to actual consumers of the published package — this is an easy thing to forget and an easy thing to check: diff `src/index.ts` against the component folders present.
+Every new component (and every new named export of an existing component file, like a new compound-component piece) must be re-exported from `packages/vue-kora/src/index.ts`. A component that works perfectly in Storybook but isn't exported is invisible to actual consumers of the published package — this is an easy thing to forget and an easy thing to check: diff `src/index.ts` against the component folders present.
 
 ## 5. Test coverage
 
@@ -64,15 +64,15 @@ These are easy to get wrong because they look like legitimate bugs in the compon
 
 - **Teleported content isn't found by `wrapper.find()`.** If a spec for a `Modal`- or `Toast`-style component (anything using `<Teleport to="body">`) tries to assert on teleported markup via `wrapper.find(...)` and gets an empty wrapper, the fix is querying `document.body.querySelector(...)` directly (with `attachTo: document.body` on mount) — not restructuring the component to avoid Teleport.
 - **`offsetParent`-based visibility checks are unreliable under jsdom**, which has no layout engine and always returns `null` for `offsetParent`. If focus-management code filters focusable elements by `offsetParent !== null`, it will silently find zero elements in tests even though it works fine in a real browser — this is a real bug to flag in implementation code, not a test to "fix" by mocking `offsetParent`.
-- **`color-contrast` is intentionally disabled** in the shared axe config (`tests/setup.ts`) because it needs `<canvas>`, which jsdom doesn't implement. Don't flag its absence from a Vitest failure, and don't suggest re-enabling it — actual contrast checking happens via Storybook's `@storybook/addon-a11y` in the browser instead. If a PR touches color tokens, point the author at Storybook's a11y panel rather than asking for a new Vitest assertion.
+- **`color-contrast` is intentionally disabled** in the shared axe config (`packages/vue-kora/tests/setup.ts`) because it needs `<canvas>`, which jsdom doesn't implement. Don't flag its absence from a Vitest failure, and don't suggest re-enabling it — actual contrast checking happens via Storybook's `@storybook/addon-a11y` in the browser instead. If a PR touches color tokens, point the author at Storybook's a11y panel rather than asking for a new Vitest assertion.
 
 ## 7. Storybook & visual regression
 
-If a change is visually observable (new variant, changed spacing, new component), confirm `<Name>.stories.ts` was added or updated to cover the new state. If an *existing* story's rendered output changed on purpose, say so explicitly in the review and remind the author to run `npm run test:visual:update` to refresh the Playwright baseline screenshots before merging — otherwise CI's visual regression job will fail on an intentional change.
+If a change is visually observable (new variant, changed spacing, new component), confirm `<Name>.stories.ts` was added or updated to cover the new state. If an *existing* story's rendered output changed on purpose, say so explicitly in the review and remind the author to run `npm run test:visual:update --workspace=vue-kora` to refresh the Playwright baseline screenshots before merging — otherwise CI's visual regression job will fail on an intentional change.
 
-## 8. Static docs (docs/)
+## 8. Static docs (packages/vue-kora/docs/)
 
-A brand-new component needs a matching page at `docs/components/<name>.md` (screenshot, props/emits/slots tables, usage examples, accessibility notes) and a row in `docs/README.md`'s component table, not just a Storybook story — these are the static, no-server-required reference and are considered part of "done," not an optional extra. If a change alters a component's props, emits, slots, or keyboard behavior, check whether the corresponding doc page's tables and examples still match — a doc describing an old API is worse than no doc, since it actively misleads. If the change is visually significant, remind the author to run `npm run docs:screenshots` to refresh `docs/assets/<name>.png`.
+A brand-new component needs a matching page at `packages/vue-kora/docs/components/<name>.md` (screenshot, props/emits/slots tables, usage examples, accessibility notes) and a row in `packages/vue-kora/docs/README.md`'s component table, not just a Storybook story — these are the static, no-server-required reference and are considered part of "done," not an optional extra. If a change alters a component's props, emits, slots, or keyboard behavior, check whether the corresponding doc page's tables and examples still match — a doc describing an old API is worse than no doc, since it actively misleads. If the change is visually significant, remind the author to run `npm run docs:screenshots --workspace=vue-kora` to refresh `docs/assets/<name>.png`.
 
 ## Output format
 
