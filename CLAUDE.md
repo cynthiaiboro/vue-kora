@@ -21,6 +21,7 @@ npx vitest run src/components/Button   # run a single component's tests
 npx vitest run -t "emits click"        # filter by test name
 
 npm run tokens:build        # regenerate src/styles/tokens.css from src/tokens/*.ts — run after editing any token file
+npm run docs:screenshots    # regenerate docs/assets/*.png — run after a visual change to a component covered in docs/
 
 npm run storybook           # Storybook dev server on :6006
 npm run build-storybook     # static build → storybook-static/ (required before visual tests)
@@ -33,6 +34,8 @@ CI (`.github/workflows/ci.yml`) runs typecheck → lint → unit tests → libra
 ## Architecture
 
 **This is a component library, not an app.** Everything under `src/` is published; `src/index.ts` is the public barrel — any new component must be re-exported there or consumers can't import it.
+
+Every component also needs a matching `docs/components/<name>.md` page (screenshot, props/emits/slots tables, usage examples, accessibility notes) and an entry in `docs/README.md`'s component table — these are the static, no-server-required counterpart to Storybook, and a new component isn't "done" until both exist. Regenerate the screenshot with `npm run docs:screenshots` after adding or visually changing a component (edit `scripts/capture-doc-screenshots.mjs` to add the new story id if it's a new component).
 
 ### Component folder convention
 

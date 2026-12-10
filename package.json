@@ -35,7 +35,8 @@
     "test:visual:update": "npm run build-storybook && playwright test -c playwright.visual.config.ts --update-snapshots",
     "lint": "eslint .",
     "typecheck": "vue-tsc -p tsconfig.build.json --noEmit",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "docs:screenshots": "npm run build-storybook && node scripts/capture-doc-screenshots.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.12.0",
