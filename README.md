@@ -2,6 +2,8 @@
 
 A themeable, accessible Vue 3 component library built with TypeScript, Vite, and Storybook.
 
+**[Live Storybook →](https://vue-kora.vercel.app)**
+
 - **Accessible by default** — every component follows the relevant [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) pattern, with full keyboard support and automated axe checks in the test suite.
 - **Themeable** — all visual values are CSS custom properties generated from a token source; swap `data-theme="dark"` on any ancestor, or override individual tokens, with zero JS.
 - **Typed** — every component ships hand-written `.d.ts` declarations alongside its implementation.
