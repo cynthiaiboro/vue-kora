@@ -1,0 +1,25 @@
+{
+  "name": "vue-kora-monorepo",
+  "private": true,
+  "description": "Vue Kora monorepo — the core component library, its Nuxt module, shared design tokens, docs/marketing sites, and example apps.",
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "tokens:build": "npm run tokens:build --workspace=@vue-kora/shared"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.12.0",
+    "@typescript-eslint/eslint-plugin": "^8.8.0",
+    "@typescript-eslint/parser": "^8.8.0",
+    "eslint": "^9.12.0",
+    "eslint-plugin-vue": "^9.28.0",
+    "prettier": "^3.3.3",
+    "typescript-eslint": "^8.8.0",
+    "vue-eslint-parser": "^9.4.3"
+  }
+}
