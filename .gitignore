@@ -24,3 +24,8 @@ coverage
 .DS_Store
 *.log
 .vercel
+
+# Local Claude Code session notes — not published (CLAUDE.md and .claude/skills/ stay tracked)
+/task_plan.md
+/findings.md
+/progress.md
