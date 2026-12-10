@@ -37,18 +37,20 @@ const open = ref(false)
 
 ## Components (v1.0)
 
+Full usage docs — screenshots, props/emits/slots tables, keyboard behavior, and multiple examples per component — live in [`docs/`](./docs/README.md).
+
 | Component | Notes |
 | --- | --- |
-| `Button` | variants, sizes, loading/disabled states, optional `href` |
-| `Card` | header/body/footer slots, elevation levels |
-| `Input` | label, help text, error state wired via `aria-describedby` |
-| `Checkbox` | indeterminate state, label association |
-| `Switch` | `role="switch"`, keyboard toggle |
-| `Tooltip` | hover/focus trigger, escape-dismiss |
-| `Tabs` / `TabList` / `Tab` / `TabPanel` | roving tabindex, arrow-key navigation |
-| `Select` | custom listbox combobox, typeahead, full keyboard support |
-| `Modal` | focus trap, Esc to close, focus returned to trigger, scroll lock |
-| `ToastContainer` + `useToast()` | `aria-live` region, auto/manual dismiss |
+| [`Button`](./docs/components/button.md) | variants, sizes, loading/disabled states, optional `href` |
+| [`Card`](./docs/components/card.md) | header/body/footer slots, elevation levels |
+| [`Input`](./docs/components/input.md) | label, help text, error state wired via `aria-describedby` |
+| [`Checkbox`](./docs/components/checkbox.md) | indeterminate state, label association |
+| [`Switch`](./docs/components/switch.md) | `role="switch"`, keyboard toggle |
+| [`Tooltip`](./docs/components/tooltip.md) | hover/focus trigger, escape-dismiss |
+| [`Tabs` / `TabList` / `Tab` / `TabPanel`](./docs/components/tabs.md) | roving tabindex, arrow-key navigation |
+| [`Select`](./docs/components/select.md) | custom listbox combobox, typeahead, full keyboard support |
+| [`Modal`](./docs/components/modal.md) | focus trap, Esc to close, focus returned to trigger, scroll lock |
+| [`ToastContainer` + `useToast()`](./docs/components/toast.md) | `aria-live` region, auto/manual dismiss |
 
 `Radio`, `Badge`, and additional components are planned for a `v1.1` release.
 
