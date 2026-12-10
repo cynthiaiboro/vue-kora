@@ -27,6 +27,13 @@ export default [
     },
   },
   {
-    ignores: ['dist/**', 'storybook-static/**', 'node_modules/**', 'playwright-report/**'],
+    ignores: [
+      '**/dist/**',
+      '**/storybook-static/**',
+      '**/node_modules/**',
+      '**/playwright-report/**',
+      '**/test-results/**',
+      '**/coverage/**',
+    ],
   },
 ]
