@@ -1,5 +1,6 @@
 {
-  "buildCommand": "npm run build-storybook",
-  "outputDirectory": "storybook-static",
+  "buildCommand": "npm run build-storybook --workspace=vue-kora",
+  "outputDirectory": "packages/vue-kora/storybook-static",
+  "installCommand": "npm ci",
   "cleanUrls": true
 }
