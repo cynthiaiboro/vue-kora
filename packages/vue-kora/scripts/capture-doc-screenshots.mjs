@@ -16,6 +16,7 @@ const shots = [
   { id: 'components-card--with-header-and-footer', name: 'card' },
   { id: 'components-input--with-error', name: 'input' },
   { id: 'components-checkbox--indeterminate', name: 'checkbox' },
+  { id: 'components-radiogroup--with-disabled-option', name: 'radio-group' },
   { id: 'components-switch--checked', name: 'switch' },
   { id: 'components-tooltip--default', name: 'tooltip' },
   { id: 'components-tabs--horizontal', name: 'tabs' },
