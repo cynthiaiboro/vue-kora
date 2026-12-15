@@ -18,6 +18,7 @@ For an interactive, live-editable version of the same components, run `npm run s
 | [Select](./components/select.md) | Choosing one value from a list, with a custom-styled trigger |
 | [Modal](./components/modal.md) | Interrupting the page for a focused task or confirmation |
 | [Toast](./components/toast.md) | A transient, non-blocking status message |
+| [Badge](./components/badge.md) | A small pill-shaped label for status, category, or count |
 
 ## Shared conventions across every component
 

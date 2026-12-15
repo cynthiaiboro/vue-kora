@@ -22,6 +22,7 @@ const shots = [
   { id: 'components-select--preselected', name: 'select' },
   { id: 'components-modal--default', name: 'modal' },
   { id: 'components-toast--default', name: 'toast' },
+  { id: 'components-badge--all-variants', name: 'badge' },
 ]
 
 const server = spawn('npx', ['http-server', 'storybook-static', '-p', String(PORT), '-s'], {
