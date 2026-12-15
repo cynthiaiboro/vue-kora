@@ -12,6 +12,7 @@ For an interactive, live-editable version of the same components, run `npm run s
 | [Card](./components/card.md) | Grouping related content into a bordered, elevated surface |
 | [Input](./components/input.md) | A single-line labeled text field with validation messaging |
 | [Checkbox](./components/checkbox.md) | A binary or tri-state (indeterminate) toggle in a form |
+| [RadioGroup](./components/radio-group.md) | Choosing exactly one option from a visible set |
 | [Switch](./components/switch.md) | An immediate on/off setting, outside a form-submit flow |
 | [Tooltip](./components/tooltip.md) | A short supplementary hint tied to another element |
 | [Tabs](./components/tabs.md) | Switching between multiple panels of content in place |
