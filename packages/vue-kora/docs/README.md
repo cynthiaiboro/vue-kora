@@ -20,6 +20,7 @@ For an interactive, live-editable version of the same components, run `npm run s
 | [Modal](./components/modal.md) | Interrupting the page for a focused task or confirmation |
 | [Toast](./components/toast.md) | A transient, non-blocking status message |
 | [Badge](./components/badge.md) | A small pill-shaped label for status, category, or count |
+| [Textarea](./components/textarea.md) | A labeled multi-line text field with validation messaging |
 
 ## Shared conventions across every component
 
