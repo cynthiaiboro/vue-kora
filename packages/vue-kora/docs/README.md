@@ -22,6 +22,7 @@ For an interactive, live-editable version of the same components, run `npm run s
 | [Badge](./components/badge.md) | A small pill-shaped label for status, category, or count |
 | [Avatar](./components/avatar.md) | A circular image representing a person, with an initials fallback |
 | [Progress](./components/progress.md) | Communicating task completion, determinate or indeterminate |
+| [Textarea](./components/textarea.md) | A labeled multi-line text field with validation messaging |
 
 ## Shared conventions across every component
 
