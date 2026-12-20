@@ -24,6 +24,7 @@ const shots = [
   { id: 'components-modal--default', name: 'modal' },
   { id: 'components-toast--default', name: 'toast' },
   { id: 'components-badge--all-variants', name: 'badge' },
+  { id: 'components-avatar--initials-fallback', name: 'avatar' },
   { id: 'components-progress--determinate', name: 'progress' },
 ]
 
