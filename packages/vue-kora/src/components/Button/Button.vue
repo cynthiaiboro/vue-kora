@@ -51,7 +51,9 @@ const tag = computed(() => (props.href ? 'a' : 'button'))
   text-decoration: none;
   transition:
     background-color var(--kora-duration-fast) var(--kora-ease-standard),
-    border-color var(--kora-duration-fast) var(--kora-ease-standard);
+    border-color var(--kora-duration-fast) var(--kora-ease-standard),
+    box-shadow var(--kora-duration-fast) var(--kora-ease-standard),
+    transform var(--kora-duration-fast) var(--kora-ease-standard);
 }
 
 .kora-button:focus-visible {
@@ -81,6 +83,32 @@ const tag = computed(() => (props.href ? 'a' : 'button'))
   height: 3rem;
   padding: 0 var(--kora-space-5);
   font-size: var(--kora-font-size-lg);
+}
+
+.kora-button--primary,
+.kora-button--secondary,
+.kora-button--danger {
+  box-shadow: var(--kora-shadow-sm);
+}
+.kora-button--primary:not(:disabled):not([aria-disabled='true']):hover,
+.kora-button--secondary:not(:disabled):not([aria-disabled='true']):hover,
+.kora-button--danger:not(:disabled):not([aria-disabled='true']):hover {
+  box-shadow: var(--kora-shadow-md);
+  transform: translateY(-1px);
+}
+.kora-button--primary:not(:disabled):not([aria-disabled='true']):active,
+.kora-button--secondary:not(:disabled):not([aria-disabled='true']):active,
+.kora-button--danger:not(:disabled):not([aria-disabled='true']):active {
+  box-shadow: var(--kora-shadow-sm);
+  transform: translateY(0);
+}
+.kora-button--primary:disabled,
+.kora-button--secondary:disabled,
+.kora-button--danger:disabled,
+.kora-button--primary[aria-disabled='true'],
+.kora-button--secondary[aria-disabled='true'],
+.kora-button--danger[aria-disabled='true'] {
+  box-shadow: none;
 }
 
 .kora-button--primary {

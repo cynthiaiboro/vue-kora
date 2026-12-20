@@ -94,13 +94,26 @@ function onChange(event: Event) {
   border-radius: var(--kora-radius-sm);
   background-color: var(--kora-color-bg-raised);
   color: var(--kora-color-text-on-primary);
-  transition: background-color var(--kora-duration-fast) var(--kora-ease-standard);
+  transition:
+    background-color var(--kora-duration-fast) var(--kora-ease-standard),
+    border-color var(--kora-duration-fast) var(--kora-ease-standard),
+    box-shadow var(--kora-duration-fast) var(--kora-ease-standard),
+    transform var(--kora-duration-fast) var(--kora-ease-standard);
 }
 
 .kora-checkbox__input:checked + .kora-checkbox__box,
 .kora-checkbox__input[aria-checked='mixed'] + .kora-checkbox__box {
   background-color: var(--kora-color-primary);
   border-color: var(--kora-color-primary);
+}
+
+.kora-checkbox:not(.kora-checkbox--disabled):hover .kora-checkbox__box {
+  border-color: var(--kora-color-primary);
+  box-shadow: var(--kora-shadow-sm);
+}
+
+.kora-checkbox:not(.kora-checkbox--disabled):active .kora-checkbox__box {
+  transform: scale(0.92);
 }
 
 .kora-checkbox__input:focus-visible + .kora-checkbox__box {
