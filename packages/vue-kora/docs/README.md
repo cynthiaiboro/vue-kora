@@ -21,6 +21,7 @@ For an interactive, live-editable version of the same components, run `npm run s
 | [Toast](./components/toast.md) | A transient, non-blocking status message |
 | [Badge](./components/badge.md) | A small pill-shaped label for status, category, or count |
 | [Avatar](./components/avatar.md) | A circular image representing a person, with an initials fallback |
+| [Progress](./components/progress.md) | Communicating task completion, determinate or indeterminate |
 
 ## Shared conventions across every component
 

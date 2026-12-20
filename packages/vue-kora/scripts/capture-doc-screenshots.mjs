@@ -25,6 +25,7 @@ const shots = [
   { id: 'components-toast--default', name: 'toast' },
   { id: 'components-badge--all-variants', name: 'badge' },
   { id: 'components-avatar--initials-fallback', name: 'avatar' },
+  { id: 'components-progress--determinate', name: 'progress' },
 ]
 
 const server = spawn('npx', ['http-server', 'storybook-static', '-p', String(PORT), '-s'], {
