@@ -54,7 +54,13 @@ function toggle() {
   border-radius: var(--kora-radius-full);
   background-color: var(--kora-color-border-strong);
   cursor: pointer;
-  transition: background-color var(--kora-duration-fast) var(--kora-ease-standard);
+  transition:
+    background-color var(--kora-duration-fast) var(--kora-ease-standard),
+    box-shadow var(--kora-duration-fast) var(--kora-ease-standard);
+}
+
+.kora-switch:not(.kora-switch--disabled):hover {
+  box-shadow: var(--kora-shadow-sm);
 }
 
 .kora-switch:focus-visible {
@@ -78,6 +84,14 @@ function toggle() {
   background-color: #ffffff;
   box-shadow: var(--kora-shadow-sm);
   transition: transform var(--kora-duration-fast) var(--kora-ease-standard);
+}
+
+.kora-switch:not(.kora-switch--disabled):active .kora-switch__thumb {
+  transform: scale(0.88);
+}
+
+.kora-switch--checked:not(.kora-switch--disabled):active .kora-switch__thumb {
+  transform: translateX(1rem) scale(0.88);
 }
 
 .kora-switch--checked .kora-switch__thumb {

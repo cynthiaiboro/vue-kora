@@ -29,6 +29,7 @@ withDefaults(defineProps<CardProps>(), {
   border: 1px solid var(--kora-color-border);
   border-radius: var(--kora-radius-lg);
   color: var(--kora-color-text);
+  transition: box-shadow var(--kora-duration-base) var(--kora-ease-standard);
 }
 
 .kora-card--flat {
