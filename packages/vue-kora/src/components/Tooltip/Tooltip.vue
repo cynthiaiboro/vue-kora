@@ -63,6 +63,17 @@ function hide() {
   font-size: var(--kora-font-size-xs);
   white-space: nowrap;
   pointer-events: none;
+  box-shadow: var(--kora-shadow-md);
+  animation: kora-tooltip-in var(--kora-duration-fast) var(--kora-ease-standard);
+}
+
+@keyframes kora-tooltip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .kora-tooltip--top {
