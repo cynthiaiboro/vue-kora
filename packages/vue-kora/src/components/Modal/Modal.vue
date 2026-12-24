@@ -81,6 +81,16 @@ watch(
   justify-content: center;
   padding: var(--kora-space-4);
   background-color: rgb(0 0 0 / 0.5);
+  animation: kora-modal-backdrop-in var(--kora-duration-base) var(--kora-ease-standard);
+}
+
+@keyframes kora-modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .kora-modal {
@@ -93,6 +103,18 @@ watch(
   background-color: var(--kora-color-bg-raised);
   color: var(--kora-color-text);
   box-shadow: var(--kora-shadow-lg);
+  animation: kora-modal-panel-in var(--kora-duration-base) var(--kora-ease-standard);
+}
+
+@keyframes kora-modal-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 .kora-modal__header {
@@ -118,6 +140,7 @@ watch(
   line-height: 1;
   padding: var(--kora-space-1);
   border-radius: var(--kora-radius-sm);
+  transition: background-color var(--kora-duration-fast) var(--kora-ease-standard);
 }
 
 .kora-modal__close:hover {

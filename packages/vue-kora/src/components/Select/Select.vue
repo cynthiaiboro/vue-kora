@@ -214,6 +214,14 @@ async function onOptionMousedown(index: number) {
   color: var(--kora-color-text);
   font-size: var(--kora-font-size-md);
   cursor: pointer;
+  transition:
+    border-color var(--kora-duration-fast) var(--kora-ease-standard),
+    box-shadow var(--kora-duration-fast) var(--kora-ease-standard);
+}
+
+.kora-select__button:not(:disabled):not(:focus-visible):hover {
+  border-color: var(--kora-color-text-muted);
+  box-shadow: var(--kora-shadow-sm);
 }
 
 .kora-select__button:focus-visible {
@@ -250,6 +258,18 @@ async function onOptionMousedown(index: number) {
   background-color: var(--kora-color-bg-raised);
   box-shadow: var(--kora-shadow-md);
   list-style: none;
+  animation: kora-select-listbox-in var(--kora-duration-fast) var(--kora-ease-standard);
+}
+
+@keyframes kora-select-listbox-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .kora-select__option {
@@ -257,6 +277,7 @@ async function onOptionMousedown(index: number) {
   border-radius: var(--kora-radius-sm);
   cursor: pointer;
   color: var(--kora-color-text);
+  transition: background-color var(--kora-duration-fast) var(--kora-ease-standard);
 }
 
 .kora-select__option--active {
