@@ -81,6 +81,14 @@ function onInput(event: Event) {
   background-color: var(--kora-color-bg-raised);
   color: var(--kora-color-text);
   font-size: var(--kora-font-size-md);
+  transition:
+    border-color var(--kora-duration-fast) var(--kora-ease-standard),
+    box-shadow var(--kora-duration-fast) var(--kora-ease-standard);
+}
+
+.kora-field__input:not(:disabled):not(:focus-visible):hover {
+  border-color: var(--kora-color-text-muted);
+  box-shadow: var(--kora-shadow-sm);
 }
 
 .kora-field__input:focus-visible {
