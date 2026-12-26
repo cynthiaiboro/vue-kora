@@ -37,7 +37,7 @@ const open = ref(false)
 </template>
 ```
 
-## Components (v1.0)
+## Components
 
 Full usage docs — screenshots, props/emits/slots tables, keyboard behavior, and multiple examples per component — live in [`docs/`](./docs/README.md).
 
@@ -47,18 +47,21 @@ Full usage docs — screenshots, props/emits/slots tables, keyboard behavior, an
 | [`Card`](./docs/components/card.md) | header/body/footer slots, elevation levels |
 | [`Input`](./docs/components/input.md) | label, help text, error state wired via `aria-describedby` |
 | [`Checkbox`](./docs/components/checkbox.md) | indeterminate state, label association |
+| [`RadioGroup` / `Radio`](./docs/components/radio-group.md) | roving tabindex, arrow-key navigation between options |
 | [`Switch`](./docs/components/switch.md) | `role="switch"`, keyboard toggle |
 | [`Tooltip`](./docs/components/tooltip.md) | hover/focus trigger, escape-dismiss |
 | [`Tabs` / `TabList` / `Tab` / `TabPanel`](./docs/components/tabs.md) | roving tabindex, arrow-key navigation |
 | [`Select`](./docs/components/select.md) | custom listbox combobox, typeahead, full keyboard support |
 | [`Modal`](./docs/components/modal.md) | focus trap, Esc to close, focus returned to trigger, scroll lock |
 | [`ToastContainer` + `useToast()`](./docs/components/toast.md) | `aria-live` region, auto/manual dismiss |
-
-`Radio`, `Badge`, and additional components are planned for a `v1.1` release.
+| [`Badge`](./docs/components/badge.md) | pill-shaped status/category label, five semantic variants |
+| [`Avatar`](./docs/components/avatar.md) | circular image with initials fallback, three sizes |
+| [`Progress`](./docs/components/progress.md) | determinate and indeterminate `role="progressbar"` |
+| [`Textarea`](./docs/components/textarea.md) | multi-line counterpart to `Input`, same validation wiring |
 
 ## Theming
 
-Tokens live in `src/tokens/*.ts` and are compiled to CSS variables in `src/styles/tokens.css` via:
+Tokens are defined in `packages/shared/src/{color,scale}.ts` and compiled to CSS variables in `src/styles/tokens.css` via:
 
 ```bash
 npm run tokens:build
