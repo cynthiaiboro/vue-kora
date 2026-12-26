@@ -58,6 +58,18 @@ const { toasts, dismiss } = useToast()
   box-shadow: var(--kora-shadow-md);
   color: var(--kora-color-text);
   pointer-events: auto;
+  animation: kora-toast-in var(--kora-duration-base) var(--kora-ease-standard);
+}
+
+@keyframes kora-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .kora-toast--success {
@@ -77,10 +89,17 @@ const { toasts, dismiss } = useToast()
 
 .kora-toast__dismiss {
   border: none;
+  border-radius: var(--kora-radius-sm);
   background: transparent;
   color: var(--kora-color-text-muted);
   cursor: pointer;
   line-height: 1;
+  padding: var(--kora-space-1);
+  transition: background-color var(--kora-duration-fast) var(--kora-ease-standard);
+}
+
+.kora-toast__dismiss:hover {
+  background-color: var(--kora-color-bg-sunken);
 }
 
 .kora-toast__dismiss:focus-visible {
