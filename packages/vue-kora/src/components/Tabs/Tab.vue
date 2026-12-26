@@ -43,10 +43,24 @@ function activate() {
   padding: var(--kora-space-2) var(--kora-space-3);
   border: none;
   border-bottom: 2px solid transparent;
+  border-radius: var(--kora-radius-sm) var(--kora-radius-sm) 0 0;
   background: transparent;
   color: var(--kora-color-text-muted);
   font-weight: var(--kora-font-weight-medium);
   cursor: pointer;
+  transition:
+    background-color var(--kora-duration-fast) var(--kora-ease-standard),
+    color var(--kora-duration-fast) var(--kora-ease-standard),
+    border-color var(--kora-duration-fast) var(--kora-ease-standard);
+}
+
+.kora-tab:not(:disabled):hover {
+  background-color: var(--kora-color-primary-subtle);
+  color: var(--kora-color-primary);
+}
+
+.kora-tab:not(:disabled):active {
+  background-color: var(--kora-color-primary-subtle);
 }
 
 .kora-tab:focus-visible {
