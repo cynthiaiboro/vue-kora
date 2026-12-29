@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file. Format follows 
 
 ## [Unreleased]
 
+### Changed
+
+- Added depth, shadow, and hover/press micro-interactions to `Card`, `Input`, and `Switch`.
+- Added depth and hover micro-interactions to `Tooltip` and `Tabs`.
+- Added depth and entrance micro-interactions to `Select`, `Modal`, and `Toast`.
+
+### Fixed
+
+- Component animations and transitions now respect a user's `prefers-reduced-motion` setting.
+
 ## [1.1.0] - 2026-12-21
 
 ### Added
