@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. Format follows 
 
 ## [Unreleased]
 
+### Added
+
+- `Breadcrumb` (v1.2): a navigation trail (`nav aria-label="breadcrumb"`) marking the current page with `aria-current="page"` and hiding its separator glyphs from assistive tech.
+
 ### Changed
 
 - Added depth, shadow, and hover/press micro-interactions to `Card`, `Input`, and `Switch`.
