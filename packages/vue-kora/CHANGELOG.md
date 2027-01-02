@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. Format follows 
 
 ## [Unreleased]
 
+### Added
+
+- `Pagination` (v1.2): page-number controls (`nav aria-label="pagination"`) with previous/next buttons, `aria-current="page"` on the active page, and distant pages collapsed into a non-interactive ellipsis.
+
 ### Changed
 
 - Added depth, shadow, and hover/press micro-interactions to `Card`, `Input`, and `Switch`.

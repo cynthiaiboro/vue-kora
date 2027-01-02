@@ -23,6 +23,7 @@ For an interactive, live-editable version of the same components, run `npm run s
 | [Avatar](./components/avatar.md) | A circular image representing a person, with an initials fallback |
 | [Progress](./components/progress.md) | Communicating task completion, determinate or indeterminate |
 | [Textarea](./components/textarea.md) | A labeled multi-line text field with validation messaging |
+| [Pagination](./components/pagination.md) | Navigating a long result set split across numbered pages |
 
 ## Shared conventions across every component
 

@@ -27,6 +27,7 @@ const shots = [
   { id: 'components-avatar--initials-fallback', name: 'avatar' },
   { id: 'components-progress--determinate', name: 'progress' },
   { id: 'components-textarea--with-error', name: 'textarea' },
+  { id: 'components-pagination--many-pages', name: 'pagination' },
 ]
 
 const server = spawn('npx', ['http-server', 'storybook-static', '-p', String(PORT), '-s'], {
